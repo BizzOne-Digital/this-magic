@@ -63,7 +63,7 @@ const AboutPreview = ({ content }) => {
           <div className="animate-slide-up">
             <SectionHeading
               scriptAccent={about.scriptAccent || 'Unforgettable'}
-              title={about.headline || 'Making Moments'}
+              title="Weddings, Sweet 16s and Mitzvahs Across New Jersey"
               align="left"
               className="mb-8 !mb-8"
             />

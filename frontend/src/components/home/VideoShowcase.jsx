@@ -1,5 +1,6 @@
 import SectionHeading from '../SectionHeading';
 import Button from '../Button';
+import YouTubeFacade from '../YouTubeFacade';
 import { PHONE_TEL, WEDDING_DEMO } from '../../constants/site';
 
 export const defaultVideos = [
@@ -38,16 +39,7 @@ const VideoEmbed = ({ video }) => {
   }
 
   if (video.youtubeId) {
-    return (
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?rel=0`}
-        title={video.title}
-        className="absolute inset-0 w-full h-full"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        loading="lazy"
-      />
-    );
+    return <YouTubeFacade youtubeId={video.youtubeId} title={video.title} />;
   }
 
   return null;

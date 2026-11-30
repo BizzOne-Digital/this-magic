@@ -16,6 +16,10 @@ import Contact from './pages/Contact';
 import Guides from './pages/Guides';
 import Guide from './pages/Guide';
 import NotFound from './pages/NotFound';
+import Blog from './pages/Blog';
+import ServicePage from './pages/ServicePage';
+import ThankYou from './pages/ThankYou';
+import { servicePages } from './data/servicePages';
 
 export const render = (location) => {
   const context = {};
@@ -33,6 +37,11 @@ export const render = (location) => {
               <Route path="services" element={<Services />} />
               <Route path="testimonials" element={<Testimonials />} />
               <Route path="contact" element={<Contact />} />
+              <Route path="blog" element={<Blog />} />
+              {servicePages.map((page) => (
+                <Route key={page.slug} path={page.slug} element={<ServicePage page={page} />} />
+              ))}
+              <Route path="thank-you" element={<ThankYou />} />
               <Route path="blog/categories/party-dj" element={<Guides />} />
               <Route path="post/:slug" element={<Guide />} />
               <Route path="*" element={<NotFound />} />

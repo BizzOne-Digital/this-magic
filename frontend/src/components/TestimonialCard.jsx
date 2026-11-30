@@ -35,7 +35,7 @@ const TestimonialImage = ({ src, alt, containerClass = '', imageClass = '' }) =>
 
 const TestimonialCard = ({ testimonial, variant = 'grid', className = '' }) => {
   const hasImage = !!testimonial.imageUrl;
-  const imageAlt = `${testimonial.clientName} - ${testimonial.eventType}`;
+  const imageAlt = `Photo from ${testimonial.clientName}'s ${testimonial.eventType} celebration`;
 
   if (variant === 'featured') {
     return (

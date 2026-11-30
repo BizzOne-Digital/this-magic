@@ -34,6 +34,8 @@ try {
   for (const pathname of paths) {
     await write(pathname === '/' ? 'index.html' : `${pathname.slice(1)}.html`, render(pathname));
   }
+  // Utility page after a form submit: noindex, not in the sitemap.
+  await write('thank-you.html', render('/thank-you'));
   await write('404.html', render('/__not_found__'));
   await write('app-shell.html', {
     head: `<title>${SITE_NAME} Admin</title><meta name="robots" content="noindex, nofollow" />`,

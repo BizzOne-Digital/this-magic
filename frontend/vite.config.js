@@ -15,9 +15,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        // Admin code is split by its lazy routes only, so public pages never preload it (SEO guide B1).
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
-          admin: ['./src/admin/pages/Dashboard.jsx'],
         },
       },
     },

@@ -1,6 +1,8 @@
 import { useOutletContext } from 'react-router-dom';
 import { FiCheck, FiArrowRight } from 'react-icons/fi';
 import SEO from '../components/SEO';
+import { Link } from 'react-router-dom';
+import { servicePages, pathForServiceSlug } from '../data/servicePages';
 import ServicePlanning from '../components/ServicePlanning';
 import { PageLoader, SkeletonCard } from '../components/LoadingSpinner';
 import SectionHeading from '../components/SectionHeading';
@@ -115,9 +117,15 @@ const Services = () => {
                       <ServicePlanning slug={service.slug} />
 
                       <div className="flex flex-col sm:flex-row gap-3">
-                        <Button to={service.ctaLink || '/contact'} variant="primary">
-                          {service.ctaLabel || 'Book This Service'}
-                        </Button>
+                        {pathForServiceSlug(service.slug) ? (
+                          <Button to={pathForServiceSlug(service.slug)} variant="primary">
+                            See our {service.title} service
+                          </Button>
+                        ) : (
+                          <Button to={service.ctaLink || '/contact'} variant="primary">
+                            {service.ctaLabel || 'Book This Service'}
+                          </Button>
+                        )}
                         <Button to="/contact" variant="secondary">
                           Get a Quote
                         </Button>
@@ -129,6 +137,21 @@ const Services = () => {
             );
           })
         )}
+      </section>
+
+      {/* Links to the dedicated service pages, including Bar and Bat Mitzvah (SEO guide B6) */}
+      <section className="section-padding bg-white">
+        <div className="container-custom text-center">
+          <h2 className="text-3xl md:text-4xl font-black text-navy mb-8">Explore Our New Jersey Event Services</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {servicePages.map((page) => (
+              <Link key={page.slug} to={`/${page.slug}`} className="block p-6 rounded-2xl border-2 border-gray-100 hover:border-teal text-left card-hover">
+                <h3 className="font-black text-navy text-lg mb-2">{page.h1}</h3>
+                <span className="text-navy text-sm font-semibold underline">See our {page.navLabel} service →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       <VideoShowcase content={content} showCta={false} />

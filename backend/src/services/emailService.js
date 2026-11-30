@@ -33,7 +33,7 @@ export const sendLeadNotification = async (lead) => {
         <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Guest Count:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${lead.guestCount || 'Not specified'}</td></tr>
         <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Services:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${lead.interestedServices?.join(', ') || 'Not specified'}</td></tr>
         <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Heard About Us:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${lead.hearAboutUs || 'Not specified'}</td></tr>
-        <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Message:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${lead.message}</td></tr>
+        <tr><td style="padding: 8px; border-bottom: 1px solid #eee;"><strong>Message:</strong></td><td style="padding: 8px; border-bottom: 1px solid #eee;">${lead.message || 'Not specified'}</td></tr>
       </table>
       <p style="margin-top: 20px; color: #666;">Submitted at ${new Date().toLocaleString()}</p>
     </div>

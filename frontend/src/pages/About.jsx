@@ -11,6 +11,7 @@ import {
 } from 'react-icons/fa';
 import { FiCheck } from 'react-icons/fi';
 import SEO from '../components/SEO';
+import { PERSON_ID, ORG_ID, absoluteUrl, schemaGraph } from '../constants/seo';
 import { PageLoader } from '../components/LoadingSpinner';
 import SectionHeading from '../components/SectionHeading';
 import Button from '../components/Button';
@@ -78,7 +79,18 @@ const About = () => {
 
   return (
     <>
-      <SEO page="about" />
+      <SEO
+        page="about"
+        schema={schemaGraph({
+          '@type': 'Person',
+          '@id': PERSON_ID,
+          name: 'DJ Adam',
+          jobTitle: 'DJ and MC',
+          worksFor: { '@id': ORG_ID },
+          image: absoluteUrl('/images/dj-adam-portrait-960.webp'),
+          url: absoluteUrl('/about'),
+        })}
+      />
 
       {/* Hero Banner */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">

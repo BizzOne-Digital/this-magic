@@ -31,6 +31,36 @@
       "permanent": true
     },
     {
+      "source": "/blog/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/wedding-dj-nj/",
+      "destination": "/wedding-dj-nj",
+      "permanent": true
+    },
+    {
+      "source": "/sweet-16-dj-nj/",
+      "destination": "/sweet-16-dj-nj",
+      "permanent": true
+    },
+    {
+      "source": "/bar-bat-mitzvah-dj-nj/",
+      "destination": "/bar-bat-mitzvah-dj-nj",
+      "permanent": true
+    },
+    {
+      "source": "/photo-booth-rental-nj/",
+      "destination": "/photo-booth-rental-nj",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you/",
+      "destination": "/thank-you",
+      "permanent": true
+    },
+    {
       "source": "/about/",
       "destination": "/about",
       "permanent": true
@@ -138,6 +168,24 @@
   ],
   "headers": [
     {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/admin",
       "headers": [
         {
@@ -206,6 +254,15 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/thank-you",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

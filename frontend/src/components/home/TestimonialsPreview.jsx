@@ -73,7 +73,8 @@ const TestimonialsPreview = ({ testimonials, loading }) => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featured.slice(0, 3).map((testimonial) => (
+              {/* Skip the testimonial already shown in the carousel so the same photo is not repeated. */}
+              {featured.filter((_, i) => i !== activeIndex).slice(0, 3).map((testimonial) => (
                 <TestimonialCard key={testimonial._id} testimonial={testimonial} variant="grid" />
               ))}
             </div>

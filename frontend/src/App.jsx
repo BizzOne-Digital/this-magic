@@ -3,8 +3,6 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import MainLayout from './layouts/MainLayout';
 import { PageLoader } from './components/LoadingSpinner';
-import ProtectedRoute from './admin/components/ProtectedRoute';
-import AdminLayout from './admin/layouts/AdminLayout';
 import ScrollToTop from './components/ScrollToTop';
 import { PublicDataProvider } from './context/PublicDataContext';
 
@@ -16,7 +14,13 @@ const Contact = lazy(() => import('./pages/Contact'));
 const Guides = lazy(() => import('./pages/Guides'));
 const Guide = lazy(() => import('./pages/Guide'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Blog = lazy(() => import('./pages/Blog'));
+const ServicePage = lazy(() => import('./pages/ServicePage'));
+const ThankYou = lazy(() => import('./pages/ThankYou'));
+import { servicePages } from './data/servicePages';
 
+const ProtectedRoute = lazy(() => import('./admin/components/ProtectedRoute'));
+const AdminLayout = lazy(() => import('./admin/layouts/AdminLayout'));
 const AdminLogin = lazy(() => import('./admin/pages/Login'));
 const Dashboard = lazy(() => import('./admin/pages/Dashboard'));
 const AdminLeads = lazy(() => import('./admin/pages/Leads'));
@@ -48,6 +52,11 @@ function App() {
           <Route path="services" element={<Services />} />
           <Route path="testimonials" element={<Testimonials />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="blog" element={<Blog />} />
+          {servicePages.map((page) => (
+            <Route key={page.slug} path={page.slug} element={<ServicePage page={page} />} />
+          ))}
+          <Route path="thank-you" element={<ThankYou />} />
           <Route path="blog/categories/party-dj" element={<Guides />} />
           <Route path="post/:slug" element={<Guide />} />
           <Route path="*" element={<NotFound />} />

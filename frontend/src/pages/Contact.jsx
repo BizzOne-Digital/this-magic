@@ -16,7 +16,7 @@ import SectionHeading from '../components/SectionHeading';
 import ContactForm from '../components/ContactForm';
 import Button from '../components/Button';
 import { getFacebookProfileUrl } from '../constants/site';
-import { PAGE_SEO } from '../constants/seo';
+import { PAGE_SEO, schemaGraph, faqNode } from '../constants/seo';
 import { responsiveImage } from '../utils/images';
 
 const FAQItem = ({ question, answer, isOpen, onToggle }) => (
@@ -92,7 +92,7 @@ const Contact = () => {
 
   return (
     <>
-      <SEO page="contact" />
+      <SEO page="contact" schema={schemaGraph(faqNode(faqs))} />
 
       {/* Hero */}
       <section className="relative min-h-[45vh] flex items-center bg-navy overflow-hidden">

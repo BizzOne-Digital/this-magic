@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { useNavigate } from 'react-router-dom';
+import { trackEvent } from '../utils/analytics';
 import { FiUser, FiPhone, FiMail, FiCalendar, FiMapPin, FiUsers, FiMessageSquare } from 'react-icons/fi';
 import Button from './Button';
 import LoadingSpinner from './LoadingSpinner';
@@ -17,9 +19,11 @@ const initialForm = {
   interestedServices: [],
   hearAboutUs: '',
   message: '',
+  companyWebsite: '',
 };
 
 const ContactForm = ({ intro, className = '' }) => {
+  const navigate = useNavigate();
   const [form, setForm] = useState(initialForm);
   const [submitting, setSubmitting] = useState(false);
 
@@ -40,7 +44,7 @@ const ContactForm = ({ intro, className = '' }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!form.name || !form.phone || !form.email || !form.eventType || !form.message) {
+    if (!form.name || !form.phone || !form.email || !form.eventType) {
       toast.error('Please fill in all required fields.');
       return;
     }
@@ -55,7 +59,9 @@ const ContactForm = ({ intro, className = '' }) => {
 
       const res = await leadsAPI.create(payload);
       toast.success(res.data.message || 'Thank you! We will contact you soon.');
+      trackEvent('generate_lead', { event_type: form.eventType, page_path: window.location.pathname });
       setForm(initialForm);
+      navigate('/thank-you');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {
@@ -69,7 +75,7 @@ const ContactForm = ({ intro, className = '' }) => {
         <p className="text-gray-600 leading-relaxed mb-8 animate-fade-in">{intro}</p>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6 relative">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label htmlFor="name" className="block text-sm font-semibold text-navy mb-2 uppercase tracking-wide">
@@ -256,14 +262,13 @@ const ContactForm = ({ intro, className = '' }) => {
 
         <div>
           <label htmlFor="message" className="block text-sm font-semibold text-navy mb-2 uppercase tracking-wide">
-            Tell Us About Your Event *
+            Tell Us About Your Event (optional)
           </label>
           <div className="relative">
             <FiMessageSquare className="absolute left-4 top-4 text-teal" />
             <textarea
               id="message"
               name="message"
-              required
               rows={5}
               value={form.message}
               onChange={handleChange}
@@ -271,6 +276,12 @@ const ContactForm = ({ intro, className = '' }) => {
               placeholder="Share your vision, special requests, timeline details, or any questions you have..."
             />
           </div>
+        </div>
+
+        {/* Honeypot spam protection (no puzzle): hidden from people, bots fill it in. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+          <label htmlFor="companyWebsite">Company website</label>
+          <input id="companyWebsite" name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" value={form.companyWebsite} onChange={handleChange} />
         </div>
 
         <Button type="submit" disabled={submitting} className="w-full justify-center !py-4">

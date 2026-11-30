@@ -4,7 +4,14 @@ import { sendLeadNotification, sendCustomerConfirmation } from '../services/emai
 
 export const createLead = async (req, res) => {
   try {
-    const lead = await Lead.create(req.body);
+    // Honeypot: real visitors never see or fill this field, bots usually do.
+    if (req.body.companyWebsite) {
+      return res.status(201).json({ success: true, message: 'Thank you! We will contact you soon.' });
+    }
+
+    const allowed = ['name', 'phone', 'email', 'eventType', 'eventDate', 'eventLocation', 'guestCount', 'interestedServices', 'hearAboutUs', 'message'];
+    const data = Object.fromEntries(allowed.filter((k) => req.body[k] !== undefined).map((k) => [k, req.body[k]]));
+    const lead = await Lead.create(data);
 
     try {
       await sendLeadNotification(lead);

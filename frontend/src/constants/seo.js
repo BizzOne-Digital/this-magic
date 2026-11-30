@@ -3,6 +3,8 @@
 // so the original HTML response and the rendered page always agree.
 // Keep this file plain JS (no JSX, no browser APIs).
 
+import { servicePages } from '../data/servicePages.js';
+
 export const SITE_URL = 'https://www.thismagicmomentnj.com';
 export const SITE_NAME = 'This Magic Moment';
 export const DEFAULT_OG_IMAGE = {
@@ -13,6 +15,13 @@ export const DEFAULT_OG_IMAGE = {
 };
 
 export const PAGE_SEO = {
+  blog: {
+    path: '/blog',
+    title: 'NJ DJ and Party Planning Blog | This Magic Moment',
+    description:
+      'Wedding, Sweet 16 and Bar and Bat Mitzvah planning guides from DJ Adam in New Jersey. Music ideas, timelines and questions to ask before you book.',
+    h1: 'New Jersey DJ and Party Planning Blog',
+  },
   guides: {
     path: '/blog/categories/party-dj',
     title: 'NJ DJ & Party Planning Guides | This Magic Moment',
@@ -66,6 +75,16 @@ export const PAGE_SEO = {
   },
 };
 
+// Dedicated service landing pages (SEO guide B6). Data lives in src/data/servicePages.js.
+for (const page of servicePages) {
+  PAGE_SEO[page.slug] = {
+    path: `/${page.slug}`,
+    title: `${page.title} | ${SITE_NAME}`,
+    description: page.description,
+    h1: page.h1,
+  };
+}
+
 export const NOT_FOUND_SEO = {
   title: 'Page Not Found | This Magic Moment',
   description: 'The page you requested could not be found. Explore DJ and event services from This Magic Moment.',
@@ -77,16 +96,30 @@ export const ORGANIZATION_SCHEMA = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
+      // LocalBusiness (SEO guide B4). Town, priceRange and Google Business Profile URL are
+      // left out until the client confirms them; never publish guessed values.
+      '@type': ['LocalBusiness', 'EntertainmentBusiness'],
       '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/logo.png`,
+      image: DEFAULT_OG_IMAGE.url,
       telephone: '+17328292344',
       email: 'thismagicmomentllc@gmail.com',
-      areaServed: ['New Jersey', 'New York', 'Pennsylvania', 'Connecticut'],
-      // Add confirmed business-profile URLs only (never a placeholder platform root).
-      sameAs: ['https://instagram.com/this_magic_moment_nj'],
+      address: { '@type': 'PostalAddress', addressRegion: 'NJ', addressCountry: 'US' },
+      areaServed: [
+        ...['Monmouth', 'Ocean', 'Middlesex', 'Essex', 'Bergen', 'Morris'].map((county) => ({
+          '@type': 'AdministrativeArea',
+          name: `${county} County, NJ`,
+        })),
+        { '@type': 'State', name: 'New Jersey' },
+      ],
+      // Confirmed business-profile URLs only (the same profiles the site links to).
+      sameAs: [
+        'https://instagram.com/this_magic_moment_nj',
+        'https://www.theknot.com/marketplace/this-magic-moment-north-brunswick-nj-513977',
+        'https://www.weddingwire.com/biz/this-magic-moment-south-amboy/c6424f898c1680b5.html',
+      ],
     },
     {
       '@type': 'WebSite',
@@ -97,3 +130,28 @@ export const ORGANIZATION_SCHEMA = {
     },
   ],
 };
+
+export const PERSON_ID = `${SITE_URL}/about#adam`;
+export const ORG_ID = `${SITE_URL}/#organization`;
+
+/** Wraps several schema nodes in one JSON-LD document. */
+export const schemaGraph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes });
+
+export const breadcrumbNode = (items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    item: absoluteUrl(item.path),
+  })),
+});
+
+export const faqNode = (faqs) => ({
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+});

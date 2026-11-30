@@ -11,7 +11,7 @@ const leadSchema = new mongoose.Schema(
     guestCount: { type: Number },
     interestedServices: [{ type: String }],
     hearAboutUs: { type: String, trim: true },
-    message: { type: String, required: true, trim: true },
+    message: { type: String, default: '', trim: true },
     status: {
       type: String,
       enum: ['New', 'Contacted', 'Follow Up', 'Booked', 'Closed'],

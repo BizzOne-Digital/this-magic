@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { servicePages } from '../data/servicePages';
 import { FaInstagram, FaFacebookF } from 'react-icons/fa';
 import { getFacebookProfileUrl, getLogoUrl, LOGO_PATH, PHONE_TEL } from '../constants/site';
 
@@ -59,7 +60,15 @@ const Footer = ({ content }) => {
           </div>
         </div>
 
-        <nav aria-label="Planning resources" className="mt-8 text-center"><Link to="/blog/categories/party-dj" className="text-teal hover:text-white underline">DJ & Party Planning Guides</Link></nav>
+        <nav aria-label="Services and planning resources" className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+          {servicePages.map((page) => (
+            <Link key={page.slug} to={`/${page.slug}`} className="text-gray-300 hover:text-teal transition-colors">
+              {page.title}
+            </Link>
+          ))}
+          <Link to="/blog" className="text-teal hover:text-white underline">Blog</Link>
+          <Link to="/blog/categories/party-dj" className="text-teal hover:text-white underline">DJ & Party Planning Guides</Link>
+        </nav>
 
         <div className="mt-8 pt-8 border-t border-white/10 text-center">
           <p className="text-lg md:text-xl font-bold text-white">

@@ -3,6 +3,7 @@ export const GUIDES_PATH = '/blog/categories/party-dj';
 export const GUIDES = [
   {
     slug: 'wedding-entertainment-emergencies-backup-plans',
+    servicePage: 'wedding-dj-nj',
     title: 'Wedding Entertainment Backup Plans: Questions to Ask Your DJ',
     description: 'Plan wedding entertainment with fewer surprises. Discuss backup equipment, venue access, weather, music files and emergency contacts with your New Jersey DJ.',
     summary: 'A practical checklist for discussing equipment, weather and schedule changes before your wedding.',
@@ -28,6 +29,7 @@ export const GUIDES = [
   },
   {
     slug: 'stress-free-bar-mitzvah-dj-booking-in-new-jersey',
+    servicePage: 'bar-bat-mitzvah-dj-nj',
     title: 'A Guide to Booking a Bar Mitzvah DJ in New Jersey',
     description: 'Organize your New Jersey Bar Mitzvah DJ search with a clear guest mix, celebration timeline, music preferences, venue requirements and written booking details.',
     summary: 'Bring the family, venue and DJ onto one plan for music, announcements and celebration timing.',
@@ -54,6 +56,7 @@ export const GUIDES = [
   },
   {
     slug: 'music-selection-guidelines-for-bat-mitzvah-celebration',
+    servicePage: 'bar-bat-mitzvah-dj-nj',
     title: 'How to Plan Music for a Bat Mitzvah Celebration',
     description: 'Create a Bat Mitzvah music plan that includes teen favorites, family traditions, clean versions, special moments and a clear request policy for your DJ.',
     summary: 'Balance the guest of honor’s music with family traditions and a dance floor for different ages.',
@@ -80,6 +83,7 @@ export const GUIDES = [
   },
   {
     slug: 'music-trends-that-make-sweet-16-parties-memorable',
+    servicePage: 'sweet-16-dj-nj',
     title: 'Sweet 16 Music Ideas: Build a Playlist That Feels Like You',
     description: 'Plan a Sweet 16 playlist with current favorites, clean versions, throwbacks, entrance music and parent-approved requests for your New Jersey celebration.',
     summary: 'Choose music around the teen, the guests and the moments that matter instead of a fixed trend list.',

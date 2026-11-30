@@ -5,6 +5,7 @@ import Button from '../Button';
 import { SkeletonCard } from '../LoadingSpinner';
 import { getServiceIcon } from '../../utils/serviceIcons';
 import { responsiveImage } from '../../utils/images';
+import { servicePages, pathForServiceSlug } from '../../data/servicePages';
 
 const IconicServicesRow = ({ services }) => {
   const topSix = services.slice(0, 6);
@@ -17,7 +18,7 @@ const IconicServicesRow = ({ services }) => {
         return (
           <Link
             key={service._id}
-            to={`/services#${service.slug}`}
+            to={pathForServiceSlug(service.slug) || `/services#${service.slug}`}
             className="flex flex-col items-center text-center group animate-slide-up"
             style={{ animationDelay: `${index * 100}ms` }}
           >
@@ -64,7 +65,7 @@ const ServicesSection = ({ services, loading }) => {
         <div className="container-custom">
           <SectionHeading
             scriptAccent="What We Offer"
-            title="Premium Event Services"
+            title="DJ, Photo Booth and Event Services in New Jersey"
             subtitle="From intimate gatherings to grand ballroom celebrations, DJ Adam delivers professional DJ entertainment and complete event services tailored to your vision. Every package includes premium sound, expert MC services, and personalized planning."
             light
           />
@@ -89,7 +90,7 @@ const ServicesSection = ({ services, loading }) => {
                       <div className="relative h-48 overflow-hidden">
                         <img
                           {...responsiveImage(service.imageUrl, [400, 800], '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')}
-                          alt={service.title}
+                          alt={`${service.title} at a New Jersey event with This Magic Moment`}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                           loading="lazy"
                         />
@@ -120,10 +121,10 @@ const ServicesSection = ({ services, loading }) => {
                       )}
 
                       <Link
-                        to={`/services#${service.slug}`}
+                        to={pathForServiceSlug(service.slug) || `/services#${service.slug}`}
                         className="inline-flex items-center text-teal font-bold uppercase text-sm tracking-wider hover:text-white transition-colors"
                       >
-                        {service.title} details →
+                        {pathForServiceSlug(service.slug) ? `See our ${service.title} service` : `${service.title} details`} →
                       </Link>
                     </div>
                   </article>
@@ -131,6 +132,19 @@ const ServicesSection = ({ services, loading }) => {
               })}
             </div>
           )}
+
+          {/* Dedicated service pages, including Bar and Bat Mitzvah (SEO guide B6/B8) */}
+          <nav aria-label="Service pages" className="mt-12 flex flex-wrap justify-center gap-3">
+            {servicePages.map((page) => (
+              <Link
+                key={page.slug}
+                to={`/${page.slug}`}
+                className="px-5 py-2.5 rounded-full border border-teal text-teal text-sm font-semibold hover:bg-teal hover:text-navy transition-colors"
+              >
+                {page.h1}
+              </Link>
+            ))}
+          </nav>
 
           <div className="text-center mt-12 animate-fade-in space-y-4">
             <p className="text-white mb-2 max-w-2xl mx-auto">
