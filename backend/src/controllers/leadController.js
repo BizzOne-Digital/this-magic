@@ -13,17 +13,22 @@ export const createLead = async (req, res) => {
     const data = Object.fromEntries(allowed.filter((k) => req.body[k] !== undefined).map((k) => [k, req.body[k]]));
     const lead = await Lead.create(data);
 
+    // Each email is sent on its own, so one failure never blocks the other.
     try {
       await sendLeadNotification(lead);
       console.log(`Lead notification email sent to admin for lead ${lead._id}`);
+    } catch (emailError) {
+      console.error(`Admin email error for lead ${lead._id}:`, emailError.message);
+    }
 
+    try {
       const settings = await Settings.findOne();
-      if (settings?.sendCustomerConfirmation !== false) {
+      if (settings?.sendCustomerConfirmation !== false && lead.email) {
         await sendCustomerConfirmation(lead);
-        console.log(`Confirmation email sent to ${lead.email} for lead ${lead._id}`);
+        console.log(`Confirmation email sent to customer for lead ${lead._id}`);
       }
     } catch (emailError) {
-      console.error(`Email error for lead ${lead._id}:`, emailError.message);
+      console.error(`Customer email error for lead ${lead._id}:`, emailError.message);
     }
 
     res.status(201).json({ success: true, message: 'Thank you! We will contact you soon.', data: lead });
